@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DUA y Accesibilidad en Recursos Multimedia</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#522b8b" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="course-badge">
+        Asignatura: <strong>MULTIMEDIA (EP)</strong> | Código: <strong>2304534</strong>
+      </div>
+      <h1>Diseño Universal del Aprendizaje (DUA) y Accesibilidad en Recursos Multimedia</h1>
+      <p class="subtitle">
+        Explora el contenido íntegro del curso de forma no lineal con soportes multimedia
+        reales (video con CC, audio con transcripción, imagen accesible, audiodescripción,
+        glosario y animaciones controlables) y pon a prueba tu dominio con las 5 actividades
+        interactivas.
+      </p>
+    </div>
+  </header>
+
+  <div class="ally-toolbar" role="region" aria-label="Controles de accesibilidad">
+    <div class="toolbar-inner">
+      <div class="tool-group">
+        <span class="tool-label">Fuente:</span>
+        <button type="button" id="font-dec" aria-label="Reducir tamaño de fuente">A-</button>
+        <button type="button" id="font-reset" aria-label="Restablecer tamaño de fuente al 100%">100%</button>
+        <button type="button" id="font-inc" aria-label="Ampliar tamaño de fuente">A+</button>
+        <button type="button" id="contrast-toggle" aria-pressed="false">Modo oscuro</button>
+        <button type="button" id="motion-toggle" aria-pressed="false">Pausar animaciones</button>
+      </div>
+      <div class="tool-group">
+        <span class="tool-label">Audio:</span>
+        <button type="button" class="primary" id="tts-play">Escuchar sección</button>
+        <button type="button" id="tts-pause" disabled aria-pressed="false">Pausar voz</button>
+        <button type="button" id="tts-stop">Detener voz</button>
+        <label for="tts-rate" class="tool-label">Velocidad:</label>
+        <select id="tts-rate" aria-label="Velocidad de narración">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+      </div>
+    </div>
+    <div class="caption-bar" id="live-caption" role="status" aria-live="polite">
+      <span>Estado:</span> Selecciona un módulo para comenzar.
+    </div>
+  </div>
+
+  <main id="main-content">
+    <nav class="hub-box" aria-label="Menú de módulos">
+      <div class="hub-top">
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-left: auto;">
+          <span class="progress-pill" id="eval-progress" style="display: none;">Evaluaciones superadas</span>
+          <button type="button" id="btn-reset-all" style="background: var(--err-bg); color: var(--err-text); border-color: var(--err-border);">Reiniciar todo</button>
+        </div>
+      </div>
+      <div class="map-grid" id="map-buttons">
+        <button type="button" class="map-btn" data-target="mod-1" aria-current="page">
+          <strong>Módulo 1: Falsa universalidad</strong>
+          <small>Cerebro único, datos OMS, CDPD y versatilidad</small>
+        </button>
+        <button type="button" class="map-btn" data-target="mod-2">
+          <strong>Módulo 2: Marco DUA y POUR</strong>
+          <small>Orígenes, 7 principios DU, 3 redes, 9 pautas y POUR</small>
+        </button>
+        <button type="button" class="map-btn" data-target="mod-3">
+          <strong>Módulo 3: Estándares y normativas</strong>
+          <small>WCAG 2.1/2.2, UNE 153010, PDF/UA, Schema.org y leyes</small>
+        </button>
+        <button type="button" class="map-btn" data-target="mod-4">
+          <strong>Módulo 4: Elementos clave multimedia</strong>
+          <small>Video CC, audio, imagen Alt Text, AD, LSE, IA y animaciones</small>
+        </button>
+        <button type="button" class="map-btn" data-target="mod-5">
+          <strong>Módulo 5: Práctica y verificación</strong>
+          <small>Reglas DUA, 5 pasos, herramientas y glosario</small>
+        </button>
+        <button type="button" class="map-btn" data-target="mod-evals">
+          <strong>Evaluación final (5 actividades)</strong>
+          <small>Nivel universitario con retroalimentación guiada</small>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MÓDULO 1 -->
+    <section id="mod-1" class="module-panel active" aria-labelledby="h-mod-1">
+      <div class="module-header">
+        <h2 id="h-mod-1" tabindex="-1">Módulo 1: El problema de la falsa universalidad</h2>
+      </div>
+      <div class="branch-pills" role="tablist" aria-label="Ramas del Módulo 1">
+        <button type="button" class="branch-btn active-branch" data-panel="mod-1" data-node="m1-n1">1.1 El mito del cerebro "promedio" y datos</button>
+        <button type="button" class="branch-btn" data-panel="mod-1" data-node="m1-n2">1.2 Derecho humano, versatilidad y cierre</button>
+      </div>
+      <div id="m1-n1" class="sub-node active-node">
+        <h3>El mito del cerebro "promedio" y la urgencia en datos</h3>
+        <ul>
+          <li><strong>Variabilidad cerebral:</strong> No existe un cerebro "promedio". Igual que ocurre con las huellas dactilares, no hay dos cerebros iguales, por lo que suponer un perfil estándar carece de sustento biológico.</li>
+          <li><strong>Falsa universalidad y barreras:</strong> La práctica educativa suele partir de un estudiante promedio inexistente, generando barreras físicas (como mobiliario poco adaptable, falta de rampas o ausencia de señalética podotáctil) y barreras digitales.</li>
+          <li><strong>Dato global de la OMS (hoja informativa de 2023):</strong> Alrededor de 1.300 millones de personas, lo que equivale al 16% de la población mundial, viven con una discapacidad significativa.</li>
+          <li><strong>Brecha en recursos digitales (Mejía Hinojosa y Vásquez Guevara, 2022):</strong> En una revisión sistemática de 50 investigaciones, se encontró que el 85% de los recursos educativos digitales presenta barreras graves de accesibilidad, mientras que apenas el 30% ofrece soluciones concretas.</li>
+        </ul>
+        <div class="media-stage">
+          <div class="lottie-grid">
+            <article class="lottie-card" id="anim-card-102">
+              <h4>1.1B Brecha en recursos digitales: 85% vs. 30%</h4>
+              <div class="lottie-stage static-stage" id="anim-stage-102" role="img" aria-label="Dos barras horizontales fijas comparan el 85% de recursos digitales con barreras graves frente al 30% que ofrece soluciones concretas.">
+                <div class="anim-metric-bars">
+                  <div class="metric-row">
+                    <span class="metric-label">85% Barreras</span>
+                    <div class="metric-track"><div class="metric-fill fill-85"></div></div>
+                  </div>
+                  <div class="metric-row">
+                    <span class="metric-label">30% Soluciones</span>
+                    <div class="metric-track"><div class="metric-fill fill-30"></div></div>
+                  </div>
+                </div>
+              </div>
+              <p class="lottie-alt">Dos barras horizontales fijas comparan el 85% de recursos digitales con barreras graves frente al 30% que ofrece soluciones concretas.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div id="m1-n2" class="sub-node">
+        <h3>Derecho humano, versatilidad y principio de diseño</h3>
+        <ul>
+          <li><strong>Derecho humano (CDPD de la ONU, 2006):</strong> La Convención sobre los Derechos de las Personas con Discapacidad reconoce que el acceso a la información y a las comunicaciones, incluidas las tecnologías digitales, es un derecho humano fundamental.</li>
+          <li><strong>Principio de versatilidad:</strong> Diseñar sin barreras aporta beneficios reales a cualquier persona en diversos contextos y momentos de uso.</li>
+          <li><strong>Calidad y buen diseño desde el origen:</strong> La accesibilidad no es una concesión ni un ajuste tardío, sino un estándar de calidad y buen diseño. Concebir recursos multimedia flexibles desde el principio evita crear "versiones especiales" o segregadas y permite que cada cerebro acceda al conocimiento.</li>
+        </ul>
+      </div>
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" disabled>Anterior</button>
+        <button type="button" class="primary jump-btn" data-target="mod-2">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 2 -->
+    <section id="mod-2" class="module-panel" aria-labelledby="h-mod-2">
+      <div class="module-header">
+        <h2 id="h-mod-2" tabindex="-1">Módulo 2: El Diseño Universal del Aprendizaje (DUA) y Criterios POUR</h2>
+      </div>
+      <div class="branch-pills" role="tablist" aria-label="Ramas del Módulo 2">
+        <button type="button" class="branch-btn active-branch" data-panel="mod-2" data-node="m2-n1">2.1 Orígenes y 7 principios del DU</button>
+        <button type="button" class="branch-btn" data-panel="mod-2" data-node="m2-n2">2.2 Redes neurológicas y 9 pautas</button>
+        <button type="button" class="branch-btn" data-panel="mod-2" data-node="m2-n3">2.3 Criterios POUR y salto a multimedia</button>
+      </div>
+      <div id="m2-n1" class="sub-node active-node">
+        <h3>Del Diseño Universal (DU) al DUA (UDL)</h3>
+        <ul>
+          <li><strong>Definición del DUA (Universal Design for Learning):</strong> Es un marco pedagógico y de diseño orientado a mejorar y optimizar la enseñanza y el aprendizaje a partir del conocimiento sobre el cerebro humano, integrando neurociencia, arquitectura y tecnología para crear entornos proactivos y significativos que reduzcan barreras físicas, cognitivas, afectivas o institucionales.</li>
+          <li><strong>Premisa de diversidad metodológica:</strong> Parte de que no existe una única forma de enseñar que funcione para todos, por lo que impulsa diversificar las estrategias didácticas y construir experiencias flexibles y accesibles.</li>
+          <li><strong>Marc Harrison:</strong> Vinculado a la Rhode Island School of Design, aportó perspectivas sobre diseño y arquitectura; tras vivir una lesión cerebral, exploró nuevas maneras de percibir y organizar el espacio físico.</li>
+          <li><strong>Años 70 y Ronald Mace:</strong> En la década de 1970, Ronald Mace acuñó el término "diseño universal" en arquitectura y diseño de productos para crear entornos utilizables por todas las personas, independientemente de sus capacidades físicas y sin requerir adaptaciones posteriores.</li>
+          <li><strong>Los 7 principios del Diseño Universal:</strong> Igualdad de uso, uso flexible, uso simple y funcional, información comprensible, tolerancia al error, bajo esfuerzo físico y dimensiones apropiadas.</li>
+          <li><strong>Años 90, CAST y respaldo institucional:</strong> En los años 90, el CAST (Centro de Tecnología Especial Aplicada) adaptó el Diseño Universal a la educación uniendo políticas educativas, neurociencia y diseño; hoy organismos como la Unión Europea y la UNESCO lo reconocen como clave para la inclusión educativa.</li>
+        </ul>
+      </div>
+      <div id="m2-n2" class="sub-node">
+        <h3>Las 3 redes cerebrales, los 3 principios y las 9 pautas</h3>
+        <ul>
+          <li><strong>Aplicación conjunta:</strong> Los tres principios del DUA deben ponerse en práctica de manera integrada y conjunta, nunca de forma aislada.</li>
+          <li><strong>Red de Reconocimiento (el QUÉ del aprendizaje):</strong> Se encarga de percibir y comprender la información (voces, letras, imágenes e ideas), activando la atención y la memoria. Se corresponde con el principio de Representación (pautas 1 a 3: percepción, lenguaje y símbolos, y comprensión), presentando la información en distintos formatos.</li>
+          <li><strong>Red Estratégica (el CÓMO del aprendizaje):</strong> Permite planificar, organizar y ejecutar tareas y construir significados. Se vincula con el principio de Acción y Expresión (pautas 4 a 6: acción física, expresión y comunicación, y funciones ejecutivas), ofreciendo múltiples caminos de interacción y respuesta sin depender solo del ratón ni de un único formato de evaluación.</li>
+          <li><strong>Red Afectiva (el POR QUÉ del aprendizaje):</strong> Regula la dimensión emocional, la motivación y el interés. Se conecta con el principio de Implicación (pautas 7 a 9: captar el interés, mantener el esfuerzo y la persistencia, y autorregulación), vinculando las tareas con los intereses del estudiantado y apoyando la gestión del propio progreso.</li>
+        </ul>
+        <div class="media-stage">
+          <div class="lottie-grid">
+            <article class="lottie-card" id="anim-card-201" data-dur="9">
+              <h4>2.2A Integración conjunta de las 3 redes DUA</h4>
+              <div class="lottie-stage" id="anim-stage-201" role="img" aria-label="Tres tarjetas de Representación, Acción y Expresión e Implicación se resaltan de forma cíclica para mostrar su trabajo conjunto.">
+                <div class="anim-triad">
+                  <div class="triad-box t-rep"><strong>QUÉ</strong><span>Representación (1 a 3)</span></div>
+                  <div class="triad-box t-acc"><strong>CÓMO</strong><span>Acción y Expresión (4 a 6)</span></div>
+                  <div class="triad-box t-imp"><strong>POR QUÉ</strong><span>Implicación (7 a 9)</span></div>
+                </div>
+              </div>
+              <p class="lottie-alt">Tres tarjetas de Representación, Acción y Expresión e Implicación se resaltan de forma cíclica para mostrar su trabajo conjunto.</p>
+              <div class="lottie-status" id="anim-status-201">Estado: Reproduciendo</div>
+              <div class="lottie-actions">
+                <button type="button" class="anim-ctrl" data-anim="201" data-act="play">Reproducir</button>
+                <button type="button" class="anim-ctrl" data-anim="201" data-act="stop">Detener</button>
+                <button type="button" class="anim-ctrl" data-anim="201" data-act="hide">Ocultar</button>
+              </div>
+            </article>
+          </div>
+          <div class="show-hidden-wrap" style="display: none; margin-top: 0.85rem;">
+            <button type="button" class="btn-show-hidden">Ver animaciones ocultas</button>
+          </div>
+        </div>
+      </div>
+      <div id="m2-n3" class="sub-node">
+        <h3>Criterios POUR y por qué los estándares son parte del DUA</h3>
+        <ul>
+          <li><strong>P de Perceptible (vinculado a Representación):</strong> La información y los componentes de la interfaz deben presentarse de modo que puedan percibirse a través de más de un sentido.</li>
+          <li><strong>O de Operable (vinculado a Acción y Expresión):</strong> Los componentes y la navegación deben poder ser operados por cualquier persona, admitiendo métodos alternativos como el uso exclusivo de teclado, lápiz óptico o pantalla táctil.</li>
+          <li><strong>U/C de Comprensible (vinculado a Representación e Implicación):</strong> La información y el funcionamiento de la interfaz deben ser claros, coherentes y fáciles de entender.</li>
+          <li><strong>R de Robusto (vinculado a Acción y Expresión):</strong> El contenido debe poder interpretarse de forma fiable por diversas tecnologías de asistencia (como lectores de pantalla), apoyándose en estándares abiertos y HTML semántico.</li>
+          <li><strong>Condición operativa y tecnologías de apoyo:</strong> Cumplir estándares en recursos multimedia no es un fin meramente estético ni técnico, sino la condición operativa que permite materializar los tres principios del DUA en productos digitales reales. Las tecnologías digitales y de apoyo (assistive technology) aportan flexibilidad para personalizar el aprendizaje, pero emplear multimedia mal diseñada crea nuevas barreras, por lo que el diseño debe medirse y verificarse.</li>
+        </ul>
+        <div class="media-stage">
+          <div class="lottie-grid">
+            <article class="lottie-card" id="anim-card-202" data-dur="8">
+              <h4>2.3A Ciclo dinámico de los criterios POUR</h4>
+              <div class="lottie-stage" id="anim-stage-202" role="img" aria-label="Cuatro etiquetas de Perceptible, Operable, Comprensible y Robusto pulsan en secuencia para representar los pilares de accesibilidad.">
+                <div class="anim-pour-row">
+                  <span class="pour-pill p1"><strong>P</strong> Perceptible</span>
+                  <span class="pour-pill p2"><strong>O</strong> Operable</span>
+                  <span class="pour-pill p3"><strong>U</strong> Comprensible</span>
+                  <span class="pour-pill p4"><strong>R</strong> Robusto</span>
+                </div>
+              </div>
+              <p class="lottie-alt">Cuatro etiquetas de Perceptible, Operable, Comprensible y Robusto pulsan en secuencia para representar los pilares de accesibilidad.</p>
+              <div class="lottie-status" id="anim-status-202">Estado: Reproduciendo</div>
+              <div class="lottie-actions">
+                <button type="button" class="anim-ctrl" data-anim="202" data-act="play">Reproducir</button>
+                <button type="button" class="anim-ctrl" data-anim="202" data-act="stop">Detener</button>
+                <button type="button" class="anim-ctrl" data-anim="202" data-act="hide">Ocultar</button>
+              </div>
+            </article>
+          </div>
+          <div class="show-hidden-wrap" style="display: none; margin-top: 0.85rem;">
+            <button type="button" class="btn-show-hidden">Ver animaciones ocultas</button>
+          </div>
+        </div>
+        <div class="media-stage">
+          <h3>Arquitectura DUA, POUR y Accesibilidad</h3>
+          <div class="graphic-controls">
+            <button type="button" id="zoom-out" aria-label="Alejar diagrama">-</button>
+            <button type="button" id="zoom-reset">100%</button>
+            <button type="button" id="zoom-in" aria-label="Acercar diagrama">+</button>
+            <span id="zoom-readout">Escala: 100%</span>
+          </div>
+          <div class="graphic-viewport">
+            <div class="graphic-inner" id="graphic-inner">
+              <svg width="820" height="260" viewBox="0 0 820 260" role="img" aria-labelledby="svg-dua-title svg-dua-desc">
+                <title id="svg-dua-title">Arquitectura del DUA, criterios POUR y acceso universal</title>
+                <desc id="svg-dua-desc">Diagrama de tres columnas conectado de izquierda a derecha: Redes y Pautas DUA (Representación, Acción y Expresión, Implicación), Criterios POUR (Perceptible, Operable, Comprensible, Robusto) y Acceso Universal (teclado y ratón, lápiz óptico, pantalla táctil).</desc>
+                <rect x="18" y="20" width="230" height="220" rx="12" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2" />
+                <text x="133" y="48" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--text)">Redes y Pautas DUA</text>
+                <text x="133" y="88" text-anchor="middle" font-size="13" fill="var(--text)">Representación (1 a 3 El QUÉ)</text>
+                <text x="133" y="138" text-anchor="middle" font-size="13" fill="var(--text)">Acción y Expresión (4 a 6 CÓMO)</text>
+                <text x="133" y="188" text-anchor="middle" font-size="13" fill="var(--text)">Implicación (7 a 9 El POR QUÉ)</text>
+                <line x1="248" y1="125" x2="278" y2="125" stroke="var(--accent)" stroke-width="2" />
+                <rect x="278" y="20" width="260" height="220" rx="12" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2" />
+                <text x="408" y="48" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--text)">Criterios POUR</text>
+                <text x="408" y="84" text-anchor="middle" font-size="13" fill="var(--text)">P. Perceptible (múltiples sentidos)</text>
+                <text x="408" y="122" text-anchor="middle" font-size="13" fill="var(--text)">O. Operable (teclado, lápiz y táctil)</text>
+                <text x="408" y="160" text-anchor="middle" font-size="13" fill="var(--text)">U. Comprensible (claro y coherente)</text>
+                <text x="408" y="198" text-anchor="middle" font-size="13" fill="var(--text)">R. Robusto (HTML semántico)</text>
+                <line x1="538" y1="125" x2="568" y2="125" stroke="var(--accent)" stroke-width="2" />
+                <rect x="568" y="20" width="234" height="220" rx="12" fill="var(--surface-alt)" stroke="var(--accent)" stroke-width="2" />
+                <text x="685" y="48" text-anchor="middle" font-weight="bold" font-size="14" fill="var(--text)">Acceso Universal</text>
+                <text x="685" y="88" text-anchor="middle" font-size="13" fill="var(--text)">Teclado y ratón</text>
+                <text x="685" y="128" text-anchor="middle" font-size="13" fill="var(--text)">Lápiz óptico</text>
+                <text x="685" y="168" text-anchor="middle" font-size="13" fill="var(--text)">Pantalla táctil</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" data-target="mod-1">Anterior</button>
+        <button type="button" class="primary jump-btn" data-target="mod-3">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 3 -->
+    <section id="mod-3" class="module-panel" aria-labelledby="h-mod-3">
+      <div class="module-header">
+        <h2 id="h-mod-3" tabindex="-1">Módulo 3: Accesibilidad Multimedia, Estándares y Normativas</h2>
+      </div>
+      <div class="branch-pills" role="tablist" aria-label="Ramas del Módulo 3">
+        <button type="button" class="branch-btn active-branch" data-panel="mod-3" data-node="m3-n1">3.1 Definición, WCAG y UNE 153010</button>
+        <button type="button" class="branch-btn" data-panel="mod-3" data-node="m3-n2">3.2 PDF/UA, Schema.org y leyes vigentes</button>
+      </div>
+      <div id="m3-n1" class="sub-node active-node">
+        <h3>Accesibilidad multimedia, WCAG y Norma UNE 153010</h3>
+        <ul>
+          <li><strong>Accesibilidad multimedia:</strong> Consiste en diseñar y adaptar contenido digital para eliminar barreras de acceso, de modo que cualquier persona (con o sin discapacidad) pueda percibirlo, entenderlo y navegarlo sin obstáculos, adaptándose a capacidades físicas, sensoriales o cognitivas y apoyándose en las WCAG y el diseño universal.</li>
+          <li><strong>WCAG 2.1 y 2.2 (W3C):</strong> Son el estándar técnico global para accesibilidad web (imágenes, formularios, navegación, colores, etc.), donde el Nivel AA es referente obligatorio de la industria y requisito legal en muchas regiones.</li>
+          <li><strong>Tres criterios de subtítulos en WCAG:</strong> Estar sincronizados con el contenido, ser accesibles (con buen contraste y ubicación) y ser equivalentes textuales (expresar lo mismo que el audio).</li>
+          <li><strong>Política del W3C sobre publicación:</strong> Todo material multimedia (audio o video) que produzcan debe ser accesible en el momento exacto de su publicación; publicar un video hoy y los subtítulos la próxima semana constituye discriminación contra personas sordas.</li>
+          <li><strong>Norma UNE 153010:</strong> Establece directrices para subtítulos accesibles dirigidos a personas con discapacidad auditiva, regulando ubicación en pantalla, tiempo de exposición y uso de colores para distinguir personajes.</li>
+        </ul>
+      </div>
+      <div id="m3-n2" class="sub-node">
+        <h3>Estándares documentales, metadatos y marco legal</h3>
+        <ul>
+          <li><strong>PDF/UA (ISO 14289-1 e ISO 14289-2):</strong> Garantiza un orden lógico de lectura, encabezados claros y tablas bien estructuradas en documentos PDF, evitando PDF basados únicamente en imágenes escaneadas sin capa de texto que resultan inaccesibles para lectores de pantalla.</li>
+          <li><strong>Metadatos de Schema.org:</strong> Funcionan como una ficha técnica del recurso (por ejemplo mediante accessibilityFeature y accessibilityHazard) para declarar ayudas disponibles, como subtítulos, o advertir sobre riesgos, como destellos vinculados a epilepsia.</li>
+          <li><strong>Ley Europea de Accesibilidad (EAA), EN 301 549 y Directiva UE 2016/2102:</strong> La EAA es obligatoria desde junio de 2025 para servicios digitales en la UE con multas importantes ante incumplimiento; la norma EN 301 549 exige accesibilidad en sitios web, apps móviles y documentos electrónicos del sector público, y la Directiva UE 2016/2102 regula la accesibilidad web en la Unión Europea.</li>
+          <li><strong>Sección 508 y Ley ADA (EE. UU.):</strong> La Sección 508 obliga a las agencias federales y el Título II de ADA exige a las entidades públicas (incluidas escuelas y universidades) cumplir WCAG 2.1 AA con plazos obligatorios entre abril de 2026 y abril de 2027, sirviendo además como referente judicial para el sector privado (Título III).</li>
+          <li><strong>CDPD de la ONU (2006):</strong> Reconoce a nivel internacional el acceso a la información, la comunicación y la tecnología digital como un derecho humano fundamental.</li>
+        </ul>
+      </div>
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" data-target="mod-2">Anterior</button>
+        <button type="button" class="primary jump-btn" data-target="mod-4">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 4 -->
+    <section id="mod-4" class="module-panel" aria-labelledby="h-mod-4">
+      <div class="module-header">
+        <h2 id="h-mod-4" tabindex="-1">Módulo 4: Elementos Clave, Barreras y Rol de la IA</h2>
+      </div>
+      <div class="branch-pills" role="tablist" aria-label="Ramas del Módulo 4">
+        <button type="button" class="branch-btn active-branch" data-panel="mod-4" data-node="m4-n1">4.1 Subtítulos, transcripciones y AD</button>
+        <button type="button" class="branch-btn" data-panel="mod-4" data-node="m4-n2">4.2 Alt Text, controles, LSE y animaciones</button>
+        <button type="button" class="branch-btn" data-panel="mod-4" data-node="m4-n3">4.3 Barreras comunes e IA</button>
+      </div>
+      <div id="m4-n1" class="sub-node active-node">
+        <h3>Subtítulos (CC), transcripciones y audiodescripciones</h3>
+        <ul>
+          <li><strong>Subtítulos sincronizados (Closed Captions / CC):</strong> Brindan el equivalente textual del audio hablado más los sonidos relevantes y permiten activarse o desactivarse (los más recomendados). Los Open Captions están "quemados" y no se apagan, y los subtítulos traducidos cambian el idioma pero no incluyen sonidos ni matices ambientales y no sustituyen a los subtítulos accesibles.</li>
+          <li><strong>Criterios técnicos de subtítulos (como UNE 153010):</strong> Transcripción íntegra respetando dialecto, colores para identificar hablantes si hay más de dos o alguno no aparece en pantalla, sonidos entre corchetes o paréntesis (como [música tensa] o [aplausos]), sincronía, tiempo suficiente de lectura, diálogos abajo y efectos arriba, buen contraste, tipografía clara con interlineado sencillo, ortografía y puntuación correctas y un máximo de 2 líneas de unos 35 a 40 caracteres cada una.</li>
+          <li><strong>Transcripciones de texto:</strong> Ofrecen la versión escrita completa y fiel de lo dicho y ocurrido (incluyendo detalles como [risas]), muy útiles para personas sordas y sordociegas (por ejemplo en podcasts). En WCAG 2.1, para grabaciones solo de audio, basta una transcripción para cumplir criterios relevantes de niveles A y AA de la directriz 1.2, además de apoyar a lectores de pantalla, búsquedas y SEO.</li>
+          <li><strong>Audiodescripciones (AD):</strong> Son pistas o versiones alternativas que narran información visual clave (acciones, cambios de escena, expresiones faciales, gráficos o textos relevantes) cuando no hay diálogos (por ejemplo ver una serpiente que explica un grito). Se necesitan cuando la información visual no está en el diálogo; no suelen requerirse en entrevistas solo con hablantes o texto de diapositivas ya leído en el discurso, pero sí pueden ser necesarias en gráficos o diagramas; se integran en la pista de audio principal, en un archivo o pista aparte o en un documento combinado, idealmente planificadas en el guion antes de grabar.</li>
+        </ul>
+      </div>
+      <div id="m4-n2" class="sub-node">
+        <h3>Alt Text, reproductor, lengua de signos y animaciones</h3>
+        <ul>
+          <li><strong>Texto alternativo (Alt Text):</strong> Es una descripción breve y significativa de imágenes, gráficos o diagramas para lectores de pantalla, respaldo si falla la carga y mejora de SEO. Su regla de oro es describir lo que la imagen comunica (por ejemplo el contenido real de un gráfico o ilustración, nunca el nombre del archivo) y omitirse si el texto ya es visible o si la imagen es puramente decorativa (marcada como decorativa o con alt="").</li>
+          <li><strong>Controles del reproductor y navegación:</strong> Conviene evitar la reproducción automática (autoplay) al cargar, pues desorienta y afecta a personas con autismo, ansiedad, TDAH o lectores de pantalla (si se usa, debe ir con muted y justificación clara). Debe incluir pausa, volumen, reproducción y subtítulos, permitir controlar velocidad y tiempos según el ritmo cognitivo y operar con fluidez sin depender solo del ratón, mediante teclado (como Tabulador y Enter), lápiz óptico o pantalla táctil, con nombres accesibles y estados perceptibles.</li>
+          <li><strong>Lengua de signos:</strong> Es útil para personas sordas cuya lengua principal es la lengua de signos; se recomienda, aunque generalmente no es obligatoria.</li>
+          <li><strong>Animaciones (GIF, CSS, Lottie):</strong> Requieren descripción alternativa del contenido o información que aportan, deben poder pausarse, detenerse u ocultarse si duran más de 5 segundos (criterio WCAG 2.2.2), deben evitar parpadeos o destellos perjudiciales para epilepsia o sensibilidad visual y deben ocultarse a lectores de pantalla si son puramente decorativas.</li>
+        </ul>
+        <!-- INICIO BLOQUE MULTIMEDIA REAL -->
+        <div class="media-example-box">
+          <h3 style="margin-top: 0; color: var(--text);">Ejemplo práctico: Aplicando el Módulo 4</h3>
+          <p>Aquí demostramos cómo se ven y funcionan los elementos multimedia reales siguiendo las pautas de accesibilidad que acabamos de estudiar.</p>
+          <h4>1. Video incrustado con subtítulos (CC)</h4>
+          <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">El reproductor permite activar los subtítulos cerrados (CC), lo que favorece la Red de Reconocimiento (el QUÉ).</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/P6vyXM7VGyA?cc_load_policy=1&amp;cc_lang_pref=es"
+              title="Video explicativo sobre el Diseño Universal para el Aprendizaje"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <h4>2. Reproductor de audio con transcripción textual</h4>
+          <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">El audio incluye sus propios controles y una transcripción completa debajo, cumpliendo con el criterio WCAG 1.2.1.</p>
+          <div class="audio-wrapper">
+            <audio id="audio-accesible" controls preload="metadata" style="width: 100%;" aria-describedby="audio-accesible-desc">
+              <source src="audio-accesible.mp3" type="audio/mpeg" />
+              Tu navegador no soporta el reproductor de audio.
+            </audio>
+            <p id="audio-accesible-desc" class="sr-only">Cápsula de audio accesible sobre inteligencia artificial y criterio humano en el Módulo 4.</p>
+          </div>
+          <details class="transcription-details">
+            <summary>Ver transcripción del audio</summary>
+            <p><em>[Audio de voz]</em> Bienvenidos a este ejemplo de audio accesible. Como hemos aprendido en el módulo cuatro, la inteligencia artificial agiliza la creación de subtítulos y transcripciones, pero no reemplaza el criterio humano. Automatizar sin revisar no es accesibilidad, es una barrera que atenta contra la equidad. Por eso, este audio incluye una transcripción textual completa, garantizando el derecho a la información para todos.</p>
+          </details>
+          <h4>3. Imágenes con Texto Alternativo (Alt Text) descriptivo</h4>
+          <p style="margin-bottom: 0.5rem; font-size: 0.9rem;">Las imágenes cuentan con un atributo alt que describe su contenido real para los lectores de pantalla, no el nombre del archivo.</p>
+          <figure class="media-figure">
+            <img
+              class="ally-img"
+              src="https://observatorio.tec.mx/wp-content/uploads/2024/05/Principios-del-DUA-2-1024x1024.png"
+              alt="Infografía de los Principios del DUA. Muestra tres medios esenciales para el aprendizaje: Representación (presentar la información en varios formatos), Acción y Expresión (ofrecer alternativas para demostrar el conocimiento) y Participación (estimular la motivación e intereses)."
+            />
+            <figcaption class="media-figcaption">
+              Figura 1. Principios del DUA (Fuente: Observatorio del Tecnológico de Monterrey).
+            </figcaption>
+          </figure>
+          <figure class="media-figure">
+            <img
+              class="ally-img"
+              src="https://cdieuroamericano.ec/wp-content/uploads/2025/08/Diseno-Universal-de-Aprendizaje-1024x640.webp"
+              alt="Infografía del DUA que relaciona las tres redes cerebrales con sus estrategias: la Red Afectiva (el por qué) promueve la implicación; la Red de Reconocimiento (el qué) ofrece múltiples representaciones; y la Red Estratégica (el cómo) fomenta la acción y expresión."
+            />
+            <figcaption class="media-figcaption">
+              Figura 2. Aplicación del DUA en el entorno educativo (Fuente: CID Euroamericano).
+            </figcaption>
+          </figure>
+        </div>
+        <!-- FIN BLOQUE MULTIMEDIA REAL -->
+      </div>
+      <div id="m4-n3" class="sub-node">
+        <h3>Barreras comunes de accesibilidad digital y rol de la IA</h3>
+        <ul>
+          <li><strong>Barreras prevalentes:</strong> Incluyen el contraste deficiente (textos claros sobre fondos claros), la falta de Alt Text o el uso de descripciones genéricas, redundantes o basadas en el nombre de archivo, la dependencia del ratón (menús solo al pasar el cursor o controles no operables mediante teclado, lápiz óptico o pantalla táctil), los encabezados mal estructurados (saltar niveles o usarlos solo por apariencia), los subtítulos automáticos de IA sin revisar (errores semánticos que invalidan la equivalencia), las transcripciones que omiten información visual relevante, los PDF escaneados sin capa de texto y declarar cumplimiento AA o accesibilidad sin probar con lector de pantalla.</li>
+          <li><strong>Rol de la IA:</strong> Agiliza borradores de subtítulos, audiodescripciones y Alt Text, pero no reemplaza el criterio humano; automatizar sin revisar no es accesibilidad, sino una barrera que atenta contra la equidad.</li>
+        </ul>
+        <div class="media-stage">
+          <div class="lottie-grid">
+            <article class="lottie-card" id="anim-card-403" data-dur="7">
+              <h4>4.3A Flujo IA + revisión humana</h4>
+              <div class="lottie-stage" id="anim-stage-403" role="img" aria-label="Tres pasos iluminados en secuencia pasan de Borrador IA a Criterio humano y finalmente a Recurso accesible.">
+                <div class="anim-ia-flow">
+                  <span class="ia-step s1">1. Borrador IA</span>
+                  <span class="ia-arrow">→</span>
+                  <span class="ia-step s2">2. Criterio humano</span>
+                  <span class="ia-arrow">→</span>
+                  <span class="ia-step s3">3. Recurso accesible</span>
+                </div>
+              </div>
+              <p class="lottie-alt">Tres pasos iluminados en secuencia pasan de Borrador IA a Criterio humano y finalmente a Recurso accesible.</p>
+              <div class="lottie-status" id="anim-status-403">Estado: Reproduciendo</div>
+              <div class="lottie-actions">
+                <button type="button" class="anim-ctrl" data-anim="403" data-act="play">Reproducir</button>
+                <button type="button" class="anim-ctrl" data-anim="403" data-act="stop">Detener</button>
+                <button type="button" class="anim-ctrl" data-anim="403" data-act="hide">Ocultar</button>
+              </div>
+            </article>
+          </div>
+          <div class="show-hidden-wrap" style="display: none; margin-top: 0.85rem;">
+            <button type="button" class="btn-show-hidden">Ver animaciones ocultas</button>
+          </div>
+        </div>
+      </div>
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" data-target="mod-3">Anterior</button>
+        <button type="button" class="primary jump-btn" data-target="mod-5">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- MÓDULO 5 -->
+    <section id="mod-5" class="module-panel" aria-labelledby="h-mod-5">
+      <div class="module-header">
+        <h2 id="h-mod-5" tabindex="-1">Módulo 5: De la Teoría a la Práctica y Proceso de Verificación</h2>
+      </div>
+      <div class="branch-pills" role="tablist" aria-label="Ramas del Módulo 5">
+        <button type="button" class="branch-btn active-branch" data-panel="mod-5" data-node="m5-n1">5.1 Reglas verificables por principio DUA</button>
+        <button type="button" class="branch-btn" data-panel="mod-5" data-node="m5-n2">5.2 Verificación, herramientas y glosario</button>
+      </div>
+      <div id="m5-n1" class="sub-node active-node">
+        <h3>Reglas concretas para comprobar cumplimiento DUA</h3>
+        <ul>
+          <li><strong>Representación:</strong> La información no debe llegar por un solo canal; conviene ofrecer al menos dos modalidades equivalentes (video con subtítulos y transcripción, audio con transcripción o imagen con Alt Text descriptivo), junto con buen contraste y letra clara de entre 12 y 18 puntos.</li>
+          <li><strong>Acción y Expresión:</strong> Permite operar sin depender del ratón (mediante teclado con foco visible, lápiz óptico o pantalla táctil), pausar o ajustar tiempos, ofrecer al menos dos formas de responder (oral, escrita o selección de opciones) y contar con apoyos integrados como diccionarios o correctores.</li>
+          <li><strong>Implicación:</strong> Evita parpadeos, movimientos bruscos y sonidos de fondo innecesarios, incorporando opciones de personalización y pausas interactivas o preguntas de progreso sin presión.</li>
+        </ul>
+      </div>
+      <div id="m5-n2" class="sub-node">
+        <h3>Proceso de verificación con evidencia documentada (5 pasos) y herramientas</h3>
+        <ul>
+          <li><strong>Paso 1 (Auditoría automatizada):</strong> Herramientas como axe o Lighthouse detectan fallos habituales rápido como primer filtro, aunque no reemplazan la revisión humana.</li>
+          <li><strong>Paso 2 (Revisión manual):</strong> Evalúa sincronía de subtítulos, sentido del Alt Text, orden de lectura y coherencia de la audiodescripción.</li>
+          <li><strong>Paso 3 (Pruebas con tecnologías de apoyo reales):</strong> Comprueba la navegación con teclado, lápiz óptico o pantalla táctil, el zoom al 400% y el uso de lectores de pantalla como NVDA o VoiceOver.</li>
+          <li><strong>Paso 4 (Validación con usuarios diversos):</strong> Personas con discapacidad visual, auditiva, motora y cognitiva prueban el recurso para comprobar su utilidad real más allá del cumplimiento técnico.</li>
+          <li><strong>Paso 5 (Declaración de conformidad):</strong> Registra fecha, versión del recurso y, si algo no se pudo cumplir, documenta la excepción con su justificación.</li>
+          <li><strong>Herramientas para lograr la accesibilidad:</strong> Subtitulado (Amara.org, Subtitle Edit, CADET, Adobe Premiere); audiodescripción (YouDescribe.org, CADET); contraste (WebAIM Contrast Checker, Colour Contrast Analyser o CCA); auditoría (axe, Lighthouse, PAC para PDF); lectores de pantalla (NVDA, VoiceOver); y reproductores accesibles (Able Player, Video.js).</li>
+        </ul>
+        <div class="media-stage">
+          <div class="lottie-grid">
+            <article class="lottie-card" id="anim-card-502" data-dur="10">
+              <h4>5.2A Secuencia de auditoría en 5 pasos</h4>
+              <div class="lottie-stage" id="anim-stage-502" role="img" aria-label="Cinco etapas numeradas del 1 al 5: 1. Auditoría automatizada, 2. Revisión manual, 3. Pruebas con tecnologías, 4. Validación con usuarios, 5. Declaración.">
+                <div class="anim-steps-5">
+                  <span class="step-badge st1">1. Auditoría automatizada</span>
+                  <span class="step-badge st2">2. Revisión manual</span>
+                  <span class="step-badge st3">3. Pruebas con tecnologías</span>
+                  <span class="step-badge st4">4. Validación con usuarios</span>
+                  <span class="step-badge st5">5. Declaración</span>
+                </div>
+              </div>
+              <p class="lottie-alt">Cinco etapas numeradas del 1 al 5: 1. Auditoría automatizada, 2. Revisión manual, 3. Pruebas con tecnologías, 4. Validación con usuarios, 5. Declaración.</p>
+              <div class="lottie-status" id="anim-status-502">Estado: Reproduciendo</div>
+              <div class="lottie-actions">
+                <button type="button" class="anim-ctrl" data-anim="502" data-act="play">Reproducir</button>
+                <button type="button" class="anim-ctrl" data-anim="502" data-act="stop">Detener</button>
+                <button type="button" class="anim-ctrl" data-anim="502" data-act="hide">Ocultar</button>
+              </div>
+            </article>
+          </div>
+          <div class="show-hidden-wrap" style="display: none; margin-top: 0.85rem;">
+            <button type="button" class="btn-show-hidden">Ver animaciones ocultas</button>
+          </div>
+        </div>
+        <div class="media-stage">
+          <div class="glossary-header">
+            <h3 style="margin: 0;">Glosario de conceptos y siglas</h3>
+            <button type="button" id="btn-toggle-glossary" aria-expanded="true" aria-controls="glossary-body">Ocultar glosario</button>
+          </div>
+          <div id="glossary-body">
+            <dl class="glossary-list">
+              <dt>Accesibilidad</dt>
+              <dd>Condición que permite que cualquier persona (independientemente de sus capacidades sensoriales, motoras, cognitivas o tecnológicas, o de las condiciones del entorno) pueda percibir, comprender, operar y utilizar un recurso o servicio digital en igualdad de oportunidades y sin barreras.</dd>
+              <dt>DUA/UDL</dt>
+              <dd>Diseño Universal del Aprendizaje (Universal Design for Learning): marco pedagógico y de diseño basado en la variabilidad cerebral que integra en conjunto Representación, Acción y Expresión e Implicación para eliminar barreras desde el inicio.</dd>
+              <dt>POUR</dt>
+              <dd>Perceptible, Operable, Comprensible y Robusto: los cuatro principios esenciales de accesibilidad web y multimedia que garantizan el acceso sensorial, operativo, cognitivo y técnico.</dd>
+              <dt>WCAG (2.1/2.2)</dt>
+              <dd>Web Content Accessibility Guidelines del W3C: estándares técnicos internacionales para hacer el contenido digital accesible, donde el Nivel AA suele ser la referencia habitual de cumplimiento.</dd>
+              <dt>CC/AD/LSE</dt>
+              <dd>Closed Captions (subtítulos activables y sincronizados con sonidos relevantes), Audiodescripción (narración de información visual clave sin diálogo) y Lengua de Signos (apoyo visual en lengua de signos).</dd>
+              <dt>PDF/UA y Schema.org</dt>
+              <dd>PDF/UA (ISO 14289): estándar para documentos PDF estructurados y accesibles; Schema.org: vocabulario de metadatos para declarar características de accesibilidad o posibles riesgos.</dd>
+            </dl>
+          </div>
+          <details class="help-details" style="margin-top: 0.85rem; margin-bottom: 0;">
+            <summary>Declaración de conformidad (versión 1.0, diciembre de 2026)</summary>
+            <p>Este recurso educativo se ha diseñado orientándose hacia WCAG 2.1 Nivel AA, incorporando subtítulos CC, transcripciones, texto alternativo en imágenes y controles de teclado, lápiz óptico o pantalla táctil, contraste, tamaño de fuente y pausa de animaciones. Las excepciones conocidas son que la pista de video externa de demostración corresponde a un clip de muestra genérico y el recuadro de lengua de signos ofrece apoyo conceptual sin intérprete en video en vivo.</p>
+          </details>
+        </div>
+      </div>
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" data-target="mod-4">Anterior</button>
+        <button type="button" class="primary jump-btn" data-target="mod-evals">Siguiente →</button>
+      </div>
+    </section>
+
+    <!-- EVALUACIÓN FINAL -->
+    <section id="mod-evals" class="module-panel" aria-labelledby="h-mod-evals">
+      <div class="module-header">
+        <h2 id="h-mod-evals" tabindex="-1">Evaluación final: 5 actividades interactivas</h2>
+      </div>
+      <p>Examen universitario con preguntas encadenadas, relaciones técnicas, sopa de letras con completación y afirmaciones de Verdadero/Falso. Al comprobar cada actividad verás tu puntaje, en qué módulo repasar y por qué ocurrió el error.</p>
+
+      <!-- Evaluación 1: 3 preguntas de selección múltiple -->
+      <div class="eval-box" id="eval-1">
+        <div class="eval-progress-header">
+          <span>Selección múltiple (3 preguntas)</span>
+          <span class="eval-pct-label" id="pct-label-1">0% (0/3)</span>
+        </div>
+        <div class="eval-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso Evaluación 1">
+          <div class="eval-progress-fill" id="pct-bar-1" style="width: 0%;"></div>
+        </div>
+        <details class="help-details">
+          <summary>Cómo usar esta actividad</summary>
+          <p>Selecciona una opción por pregunta y pulsa Comprobar Evaluación 1. Si hay algún fallo, la retroalimentación indicará el módulo y la rama donde repasar.</p>
+        </details>
+        <div class="q-block">
+          <h3>1.1 Variabilidad, datos globales y orígenes del DUA</h3>
+          <p>¿Qué combinación describe con exactitud los datos del curso y la evolución histórica del marco?</p>
+          <div class="option-row">
+            <input type="radio" name="e1q1" id="e1q1a" value="a" />
+            <label for="e1q1a">El 85% de los recursos educativos digitales presenta barreras graves (30% con soluciones), la CDPD (2006) reconoce el derecho al acceso, el DU nació en los 70 y CAST adaptó el DUA en los 90.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q1" id="e1q1b" value="b" />
+            <label for="e1q1b">El modelo del cerebro "promedio" sigue siendo válido para el 85% del alumnado y CAST creó el DU en los años 70.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q1" id="e1q1c" value="c" />
+            <label for="e1q1c">La OMS reporta un 30% de discapacidad global y la CDPD de 2006 excluyó las tecnologías digitales.</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <h3>1.2 Principio de aplicación conjunta de las redes DUA</h3>
+          <p>Si un docente ofrece apuntes en audio y texto (Representación), pero exige responder únicamente con un formulario cronometrado y sin opciones de autorregulación:</p>
+          <div class="option-row">
+            <input type="radio" name="e1q2" id="e1q2a" value="a" />
+            <label for="e1q2a">Cumple el DUA íntegramente porque la Red de Reconocimiento (el QUÉ) ya está cubierta.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q2" id="e1q2b" value="b" />
+            <label for="e1q2b">Deja descubiertas Acción y Expresión (Red Estratégica, el CÓMO) e Implicación (Red Afectiva, el POR QUÉ), vulnerando la aplicación conjunta de los tres principios.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q2" id="e1q2c" value="c" />
+            <label for="e1q2c">Sustituye la necesidad de cumplir los criterios POUR de operabilidad y comprensión.</label>
+          </div>
+        </div>
+        <div class="q-block" style="border-bottom: none; padding-bottom: 0;">
+          <h3>1.3 Estándares técnicos y plazos normativos</h3>
+          <p>¿Cuál afirmación integra correctamente el marco normativo y técnico del curso?</p>
+          <div class="option-row">
+            <input type="radio" name="e1q3" id="e1q3a" value="a" />
+            <label for="e1q3a">PDF/UA evita documentos solo escaneados sin texto, Schema.org declara ayudas/riesgos como ficha técnica, la EAA rige desde junio de 2025 y ADA Título II exige WCAG 2.1 AA con plazos entre abril de 2026 y abril de 2027.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q3" id="e1q3b" value="b" />
+            <label for="e1q3b">WCAG Nivel A es el referente legal obligatorio de la industria y Schema.org se usa exclusivamente para comprimir videos.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e1q3" id="e1q3c" value="c" />
+            <label for="e1q3c">La Ley Europea de Accesibilidad entró en vigor en 2027 y exime a las universidades públicas.</label>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-eval-1">Comprobar Evaluación 1</button>
+        <div class="feedback-box" id="fb-eval-1" role="region" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <!-- Evaluación 2: 4 relaciones de conceptos -->
+      <div class="eval-box" id="eval-2">
+        <div class="eval-progress-header">
+          <span>Relación de conceptos (4 pares)</span>
+          <span class="eval-pct-label" id="pct-label-2">0% (0/4)</span>
+        </div>
+        <div class="eval-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso Evaluación 2">
+          <div class="eval-progress-fill" id="pct-bar-2" style="width: 0%;"></div>
+        </div>
+        <details class="help-details">
+          <summary>Cómo usar esta actividad</summary>
+          <p>Elige en cada lista desplegable la descripción que corresponde al concepto de la izquierda y pulsa Comprobar Evaluación 2.</p>
+        </details>
+        <h3>Relaciona cada elemento o criterio con su función precisa en recursos multimedia:</h3>
+        <div class="match-grid">
+          <div class="match-item">
+            <label for="m2-s1"><strong>1. CC y pautas tipo UNE 153010</strong></label>
+            <select id="m2-s1">
+              <option value="">-- Selecciona --</option>
+              <option value="cc_une">• Subtítulos activables/desactivables sincronizados, máx. 2 líneas (unos 35 a 40 caracteres), sonidos entre corchetes y colores por hablante.</option>
+              <option value="ad_visual">• Pista o versión alternativa que narra información visual clave (acciones, cambios de escena o gráficos) no presente en el diálogo.</option>
+              <option value="ia_criterio">• Acelera borradores de subtítulos, AD o Alt Text, pero exige revisión humana para no convertir la automatización en barrera.</option>
+              <option value="verif_5">• Combina axe/Lighthouse, revisión manual, teclado/zoom 400%/NVDA o VoiceOver, usuarios diversos y declaración de conformidad.</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <label for="m2-s2"><strong>2. Audiodescripción (AD)</strong></label>
+            <select id="m2-s2">
+              <option value="">-- Selecciona --</option>
+              <option value="cc_une">• Subtítulos activables/desactivables sincronizados, máx. 2 líneas (unos 35 a 40 caracteres), sonidos entre corchetes y colores por hablante.</option>
+              <option value="ad_visual">• Pista o versión alternativa que narra información visual clave (acciones, cambios de escena o gráficos) no presente en el diálogo.</option>
+              <option value="ia_criterio">• Acelera borradores de subtítulos, AD o Alt Text, pero exige revisión humana para no convertir la automatización en barrera.</option>
+              <option value="verif_5">• Combina axe/Lighthouse, revisión manual, teclado/zoom 400%/NVDA o VoiceOver, usuarios diversos y declaración de conformidad.</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <label for="m2-s3"><strong>3. Rol de la IA en multimedia</strong></label>
+            <select id="m2-s3">
+              <option value="">-- Selecciona --</option>
+              <option value="cc_une">• Subtítulos activables/desactivables sincronizados, máx. 2 líneas (unos 35 a 40 caracteres), sonidos entre corchetes y colores por hablante.</option>
+              <option value="ad_visual">• Pista o versión alternativa que narra información visual clave (acciones, cambios de escena o gráficos) no presente en el diálogo.</option>
+              <option value="ia_criterio">• Acelera borradores de subtítulos, AD o Alt Text, pero exige revisión humana para no convertir la automatización en barrera.</option>
+              <option value="verif_5">• Combina axe/Lighthouse, revisión manual, teclado/zoom 400%/NVDA o VoiceOver, usuarios diversos y declaración de conformidad.</option>
+            </select>
+          </div>
+          <div class="match-item">
+            <label for="m2-s4"><strong>4. Verificación en 5 pasos</strong></label>
+            <select id="m2-s4">
+              <option value="">-- Selecciona --</option>
+              <option value="cc_une">• Subtítulos activables/desactivables sincronizados, máx. 2 líneas (unos 35 a 40 caracteres), sonidos entre corchetes y colores por hablante.</option>
+              <option value="ad_visual">• Pista o versión alternativa que narra información visual clave (acciones, cambios de escena o gráficos) no presente en el diálogo.</option>
+              <option value="ia_criterio">• Acelera borradores de subtítulos, AD o Alt Text, pero exige revisión humana para no convertir la automatización en barrera.</option>
+              <option value="verif_5">• Combina axe/Lighthouse, revisión manual, teclado/zoom 400%/NVDA o VoiceOver, usuarios diversos y declaración de conformidad.</option>
+            </select>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-eval-2">Comprobar Evaluación 2</button>
+        <div class="feedback-box" id="fb-eval-2" role="region" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <!-- Evaluación 3: Sopa de letras con "Frase a completar" -->
+      <div class="eval-box" id="eval-3">
+        <div class="eval-progress-header">
+          <span>Sopa de letras universitaria con frase a completar</span>
+          <span class="eval-pct-label" id="pct-label-3">0/9</span>
+        </div>
+        <div class="eval-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso Evaluación 3">
+          <div class="eval-progress-fill" id="pct-bar-3" style="width: 0%;"></div>
+        </div>
+        <details class="help-details">
+          <summary>Cómo usar esta actividad</summary>
+          <p>Con ratón o táctil: arrastra sobre las letras de la palabra o haz clic letra por letra. Con teclado, lápiz óptico o pantalla táctil: usa las flechas o Tabulador para moverte, pulsa Enter o Espacio para marcar o desmarcar letras de la palabra y Escape para limpiar la selección.</p>
+        </details>
+        <h3>Completa las frases y busca en la sopa de letras los 9 conceptos que faltan:</h3>
+        <ul>
+          <li>El marco <span class="ws-blank" data-blank-word="DUA"></span> integra Representación, Acción y Expresión e Implicación a partir de la variabilidad cerebral.</li>
+          <li>La <span class="ws-blank" data-blank-word="ACCESIBILIDAD"></span> permite que cualquier persona perciba, comprenda y opere un recurso o servicio digital sin barreras.</li>
+          <li>En los años 90, <span class="ws-blank" data-blank-word="CAST"></span> adaptó el Diseño Universal a la educación uniendo políticas educativas, neurociencia y diseño.</li>
+          <li>El DUA integra la <span class="ws-blank" data-blank-word="NEUROCIENCIA"></span> junto con arquitectura y tecnología para crear entornos proactivos y significativos.</li>
+          <li>Los <span class="ws-blank" data-blank-word="SUBTITULOS"></span> sincronizados (CC) son los más recomendados porque el usuario puede activarlos o desactivarlos.</li>
+          <li>La <span class="ws-blank" data-blank-word="IA"></span> agiliza borradores de subtítulos, audiodescripciones y Alt Text, pero exige revisión humana.</li>
+          <li>El estándar <span class="ws-blank" data-blank-word="WCAG"></span> del W3C es el referente técnico global de accesibilidad web.</li>
+          <li>Los criterios <span class="ws-blank" data-blank-word="POUR"></span> corresponden a Perceptible, Operable, Comprensible y Robusto.</li>
+          <li>La accesibilidad <span class="ws-blank" data-blank-word="MULTIMEDIA"></span> consiste en diseñar y adaptar contenido digital para eliminar barreras en audio, video, imagen y texto.</li>
+        </ul>
+        <div class="word-chips" id="word-chips" aria-label="Conceptos a buscar en la sopa de letras"></div>
+        <div style="margin-bottom: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+          <button type="button" id="btn-clear-ws">Limpiar selección actual</button>
+          <button type="button" id="btn-undo-ws">Deshacer última palabra</button>
+        </div>
+        <div id="word-grid" class="word-grid" role="group" aria-label="Sopa de letras"></div>
+        <div style="margin-top: 1rem;">
+          <button type="button" class="primary" id="btn-eval-3">Comprobar Evaluación 3</button>
+        </div>
+        <div class="feedback-box" id="fb-eval-3" role="region" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <!-- Evaluación 4: 5 items individuales de Verdadero o Falso -->
+      <div class="eval-box" id="eval-4">
+        <div class="eval-progress-header">
+          <span>Verdadero o Falso (5 preguntas)</span>
+          <span class="eval-pct-label" id="pct-label-4">0% (0/5)</span>
+        </div>
+        <div class="eval-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso Evaluación 4">
+          <div class="eval-progress-fill" id="pct-bar-4" style="width: 0%;"></div>
+        </div>
+        <details class="help-details">
+          <summary>Cómo usar esta actividad</summary>
+          <p>Lee cada afirmación con atención y marca Verdadero o Falso en los 5 ítems antes de comprobar.</p>
+        </details>
+        <h3>Selecciona Verdadero o Falso para cada una de las 5 afirmaciones:</h3>
+        <div class="q-block">
+          <p>4.1 Según la política del W3C, publicar un video hoy y añadir los subtítulos la próxima semana constituye discriminación contra personas sordas; la accesibilidad debe estar en el momento exacto de publicación.</p>
+          <div class="vf-row">
+            <label class="vf-pill"><input type="radio" name="e4q1" value="V" /> Verdadero</label>
+            <label class="vf-pill"><input type="radio" name="e4q1" value="F" /> Falso</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <p>4.2 Las audiodescripciones son siempre obligatorias en cualquier video, incluso si se trata de una entrevista con un solo hablante o diapositivas ya leídas en voz alta en el discurso.</p>
+          <div class="vf-row">
+            <label class="vf-pill"><input type="radio" name="e4q2" value="V" /> Verdadero</label>
+            <label class="vf-pill"><input type="radio" name="e4q2" value="F" /> Falso</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <p>4.3 En WCAG 2.1, para grabaciones exclusivamente de audio, una transcripción textual basta para cumplir criterios relevantes de niveles A y AA de la directriz 1.2.</p>
+          <div class="vf-row">
+            <label class="vf-pill"><input type="radio" name="e4q3" value="V" /> Verdadero</label>
+            <label class="vf-pill"><input type="radio" name="e4q3" value="F" /> Falso</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <p>4.4 Una auditoría automatizada con herramientas como axe o Lighthouse basta para declarar conformidad AA sin necesidad de revisión manual ni pruebas con lectores de pantalla como NVDA o VoiceOver.</p>
+          <div class="vf-row">
+            <label class="vf-pill"><input type="radio" name="e4q4" value="V" /> Verdadero</label>
+            <label class="vf-pill"><input type="radio" name="e4q4" value="F" /> Falso</label>
+          </div>
+        </div>
+        <div class="q-block" style="border-bottom: none; padding-bottom: 0;">
+          <p>4.5 Según el criterio WCAG 2.2.2, cualquier animación que dure más de 5 segundos debe poder pausarse, detenerse u ocultarse, además de evitar destellos perjudiciales.</p>
+          <div class="vf-row">
+            <label class="vf-pill"><input type="radio" name="e4q5" value="V" /> Verdadero</label>
+            <label class="vf-pill"><input type="radio" name="e4q5" value="F" /> Falso</label>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-eval-4">Comprobar Evaluación 4</button>
+        <div class="feedback-box" id="fb-eval-4" role="region" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <!-- Evaluación 5: Accesibilidad visual y auditiva aplicada -->
+      <div class="eval-box" id="eval-5">
+        <div class="eval-progress-header">
+          <span>Accesibilidad visual y auditiva (3 preguntas)</span>
+          <span class="eval-pct-label" id="pct-label-5">0% (0/3)</span>
+        </div>
+        <div class="eval-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Progreso Evaluación 5">
+          <div class="eval-progress-fill" id="pct-bar-5" style="width: 0%;"></div>
+        </div>
+        <details class="help-details">
+          <summary>Cómo usar esta actividad</summary>
+          <p>Responde las 3 situaciones prácticas sobre subtítulos CC, texto alternativo (Alt Text) y reproducción automática para comprobar tu criterio en el Módulo 4.</p>
+        </details>
+        <h3>Casos prácticos de accesibilidad visual y auditiva:</h3>
+        <div class="q-block">
+          <h3>5.1 Subtítulos CC frente a subtítulos traducidos</h3>
+          <p>¿Por qué un subtítulo traducido no sustituye a un subtítulo accesible (Closed Caption / CC) en un recurso multimedia educativo?</p>
+          <div class="option-row">
+            <input type="radio" name="e5q1" id="e5q1a" value="a" />
+            <label for="e5q1a">Porque el subtítulo traducido cambia de idioma pero no garantiza la equivalencia de sonidos relevantes, efectos ambientales ni identificación de hablantes.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q1" id="e5q1b" value="b" />
+            <label for="e5q1b">Porque los subtítulos traducidos solo funcionan en archivos de audio sin video.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q1" id="e5q1c" value="c" />
+            <label for="e5q1c">Porque los subtítulos CC no pueden activarse ni desactivarse nunca en el reproductor.</label>
+          </div>
+        </div>
+        <div class="q-block">
+          <h3>5.2 Texto alternativo (Alt Text) y reproducción automática</h3>
+          <p>¿Cuál práctica cumple correctamente con los criterios de Alt Text y controles multimedia del Módulo 4.2?</p>
+          <div class="option-row">
+            <input type="radio" name="e5q2" id="e5q2a" value="a" />
+            <label for="e5q2a">Reproducir audio con sonido automáticamente al abrir la página y escribir el nombre del archivo (img_042.jpg) como Alt Text.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q2" id="e5q2b" value="b" />
+            <label for="e5q2b">Evitar el autoplay con sonido, describir el mensaje relevante de la imagen en el atributo alt y usar alt="" en imágenes puramente decorativas.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q2" id="e5q2c" value="c" />
+            <label for="e5q2c">Repetir en el Alt Text el título exacto de la sección aunque la imagen sea puramente decorativa.</label>
+          </div>
+        </div>
+        <div class="q-block" style="border-bottom: none; padding-bottom: 0;">
+          <h3>5.3 Apoyos complementarios: transcripción, AD y LSE</h3>
+          <p>¿Cuándo resulta especialmente útil combinar transcripción textual, audiodescripción y apoyo de lengua de signos?</p>
+          <div class="option-row">
+            <input type="radio" name="e5q3" id="e5q3a" value="a" />
+            <label for="e5q3a">Cuando el recurso incluye información auditiva y visual clave y se busca atender a personas sordas, sordociegas, con baja visión o con distintos ritmos y preferencias.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q3" id="e5q3b" value="b" />
+            <label for="e5q3b">Únicamente cuando el recurso supera las tres horas de duración en formato PDF escaneado.</label>
+          </div>
+          <div class="option-row">
+            <input type="radio" name="e5q3" id="e5q3c" value="c" />
+            <label for="e5q3c">Solo cuando se prescinde de los controles de pausa y velocidad del reproductor.</label>
+          </div>
+        </div>
+        <button type="button" class="primary" id="btn-eval-5">Comprobar Evaluación 5</button>
+        <div class="feedback-box" id="fb-eval-5" role="region" aria-live="polite" tabindex="-1"></div>
+      </div>
+
+      <div class="branch-jump-bar">
+        <button type="button" class="jump-btn" data-target="mod-5">Volver al Módulo 5</button>
+        <button type="button" class="jump-btn" disabled>Fin del curso</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && window.location.protocol.indexOf("http") === 0) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
