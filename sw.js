@@ -1,4 +1,4 @@
-var CACHE_NAME = "dua-multimedia-v1";
+var CACHE_NAME = "dua-multimedia-v2";
 var ASSETS = [
   "./multimedia.html",
   "./style.css",

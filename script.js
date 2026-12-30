@@ -1137,7 +1137,7 @@
 
     syncEvalBars();
     showModule("mod-1", true, "m1-n1");
-    setCaption("Curso reiniciado al Módulo 1.");
+    setCaption("Curso reiniciado a la sección inicial.");
   });
 
   /* Persistencia segura en localStorage */
