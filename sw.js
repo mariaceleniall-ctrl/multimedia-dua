@@ -1,6 +1,6 @@
-var CACHE_NAME = "dua-multimedia-v2";
+var CACHE_NAME = "dua-multimedia-v3";
 var ASSETS = [
-  "./multimedia.html",
+  "./index.html",
   "./style.css",
   "./script.js",
   "./manifest.json",
@@ -42,7 +42,7 @@ self.addEventListener("fetch", function (event) {
     caches.match(event.request).then(function (cached) {
       if (cached) return cached;
       return fetch(event.request).catch(function () {
-        return caches.match("./multimedia.html");
+        return caches.match("./index.html");
       });
     })
   );
